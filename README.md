@@ -2,7 +2,7 @@
 
 A modern, offline-first personal productivity app that combines a **Daily Journal**, a **Habit Tracker** and **Notes** in one beautiful, minimal package.
 
-> **Version 1 (MVP).** Everything runs 100% locally — no login, no cloud, no APIs. The architecture is deliberately structured so AI features (journal summaries, habit insights, voice journal, OCR, cloud sync…) can be plugged in later without rewriting the app.
+> **Version 2.0.0.** Everything runs 100% locally by default — no login, no cloud, no API keys. The AI companion ships with a clearly-labeled offline responder; plugging in a real backend later means swapping one injected service, not rewriting the app.
 
 ---
 
@@ -15,6 +15,7 @@ A modern, offline-first personal productivity app that combines a **Daily Journa
 - **Notes** — create / edit / delete, pin, favorite, search, tags, checklist notes, categories, color notes.
 - **Settings** — light / dark / system theme, 6 accent colors, 3 theme styles, JSON export, backup & restore (create, list, validate, import, delete), privacy statement, about + version.
 - **Backup & restore** — full local backup to a JSON file: automatic duplicate detection, validation of restored files, restore with confirmation, and import from an existing backup file.
+- **AI companion (offline by default)** — an app-facing facade with prompt templates, persisted conversation and usage history, and a bundled offline responder that answers locally and labels it as such; swapping in a real backend changes one provider, no UI.
 
 ---
 
@@ -118,7 +119,9 @@ Dates are stored as `yyyy-MM-dd` for simple day-based queries (streaks, calendar
 
 ## Roadmap
 
-### Shipped in v1
+### Shipped
+
+Full per-version history lives in [CHANGELOG.md](CHANGELOG.md).
 
 - **Backup & restore** — full JSON export / import with validation, duplicate detection and delete; restore replaces the local database after confirmation.
 - **Habit reminders** — daily local notifications scheduled from the habit editor; rescheduled on edit, cancelled on delete/archive, re-scheduled after a backup restore, and tapping a notification opens the habit's detail screen.
@@ -130,10 +133,9 @@ Dates are stored as `yyyy-MM-dd` for simple day-based queries (streaks, calendar
 
 The structure anticipates these without implementing them:
 
-- **AI companion** — journal summaries, habit insights and richer weekly reviews. An `ai_service` interface with an offline fallback already exists; a small on-device model would keep the app 100% offline, or an optional cloud API can plug into the same interface.
+- **Real AI backend** — the AI layer is built and tested (AiApi facade, prompt templates, persisted conversations and usage, offline responder); NVIDIA NIM or any other provider plugs in by implementing the one `AIService` interface (a dedicated `data/remote/` datasource behind the same repositories).
 - **Voice journal / OCR / image analysis** — new input paths into the journal editor.
 - **Cloud sync & authentication** — only the `data/repositories` layer needs to change.
-- **NVIDIA NIM API integration** — a dedicated `data/remote/` datasource behind the same repositories.
 - **Home-screen widgets & wearables** — the dashboard provider is the single source of stats.
 
 ---
